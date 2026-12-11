@@ -1,0 +1,29 @@
+---
+import Base from "../../../layouts/Base.astro";
+import SiteHeader from "../../../components/SiteHeader.astro";
+import CaseStudy from "../../../components/CaseStudy.astro";
+import { assertCatalog, projects, type Project } from "../../../data/projects";
+import { projectPath } from "../../../lib/paths";
+
+assertCatalog();
+export function getStaticPaths() {
+  return projects.map((project) => ({ params: { slug: project.slug }, props: { project } }));
+}
+interface Props { project: Project }
+const { project } = Astro.props;
+---
+
+<Base
+  title={`${project.name} · Emanuele Cammarata`}
+  description={project.copy.en.summary}
+  lang="en"
+  path={projectPath("en", project.slug)}
+  alternateIt={projectPath("it", project.slug)}
+  alternateEn={projectPath("en", project.slug)}
+  image={`media/projects/${project.slug}/one.webp`}
+>
+  <SiteHeader lang="en" alternatePath={projectPath("it", project.slug)} />
+  <main id="contenuto">
+    <CaseStudy project={project} lang="en" />
+  </main>
+</Base>

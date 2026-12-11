@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="it" data-scene="1">
+<head>
+  <meta charset="utf-8" />
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; width: 1280px; height: 720px; overflow: hidden; background: #f3f7f6; color: #14221f; font-family: "Segoe UI", sans-serif; }
+    section { display: none; height: 720px; padding: 28px 36px; }
+    html[data-scene="1"] [data-shot="1"], html[data-scene="2"] [data-shot="2"] { display: block; }
+    .banner { display: inline-block; background: #fff4e8; color: #9a3412; border-radius: 999px; padding: 4px 10px; font-size: 12px; font-weight: 700; }
+    h1 { margin: 10px 0 0; font-size: 36px; }
+    .grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; margin-top: 22px; }
+    .day, .head { border-radius: 14px; padding: 12px; background: white; min-height: 72px; }
+    .head { min-height: 0; background: transparent; color: #5f6f6b; font-size: 13px; }
+    .open { outline: 2px solid #0f766e; }
+    .full { color: #94a3a0; }
+    .slots { display: flex; gap: 16px; margin-top: 22px; }
+    .slot { flex: 1; background: white; border-radius: 22px; padding: 22px; }
+    .slot strong { font-size: 28px; }
+    .summary { margin-top: 24px; background: #0f766e; color: white; border-radius: 24px; padding: 22px 24px; display: flex; justify-content: space-between; }
+  </style>
+</head>
+<body>
+  <section data-shot="1">
+    <span class="banner">Ricostruzione dimostrativa</span>
+    <h1>Parco delle Vele</h1>
+    <p>Giugno 2026 · scegli un giorno con posti ancora aperti.</p>
+    <div class="grid">
+      <div class="head">Lun</div><div class="head">Mar</div><div class="head">Mer</div><div class="head">Gio</div><div class="head">Ven</div><div class="head">Sab</div><div class="head">Dom</div>
+      <div class="day full">1</div><div class="day full">2</div><div class="day">3<br />aperto</div><div class="day">4<br />aperto</div><div class="day full">5<br />pieno</div><div class="day">6<br />aperto</div><div class="day full">7</div>
+      <div class="day">8</div><div class="day">9</div><div class="day">10</div><div class="day">11</div><div class="day open">12<br />selezionato</div><div class="day">13</div><div class="day full">14</div>
+    </div>
+  </section>
+  <section data-shot="2">
+    <span class="banner">Ricostruzione dimostrativa</span>
+    <h1>Venerdì 12 giugno</h1>
+    <div class="slots">
+      <article class="slot"><p>Mattina · 09:30</p><strong>8 posti</strong><p>su 12</p></article>
+      <article class="slot"><p>Pomeriggio · 15:00</p><strong>1 posto</strong><p>su 12</p></article>
+    </div>
+    <div class="summary">
+      <div><b>Riepilogo</b><p>Due visitatori · fascia del mattino · 09:30</p></div>
+      <div>Nessun nominativo<br />Nessun pagamento</div>
+    </div>
+  </section>
+</body>
+</html>

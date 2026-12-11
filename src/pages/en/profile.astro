@@ -1,0 +1,13 @@
+---
+import Base from "../../layouts/Base.astro";
+import SiteHeader from "../../components/SiteHeader.astro";
+import ProfileView from "../../components/ProfileView.astro";
+import { profile } from "../../data/profile";
+---
+
+<Base title="Profile · Emanuele Cammarata" description={profile.bio.en} lang="en" path="/en/profile/" alternateIt="/profilo/" alternateEn="/en/profile/">
+  <SiteHeader lang="en" alternatePath="/profilo/" />
+  <main id="contenuto">
+    <ProfileView lang="en" />
+  </main>
+</Base>

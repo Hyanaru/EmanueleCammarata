@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="it" data-scene="1">
+<head>
+  <meta charset="utf-8" />
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; width: 1280px; height: 720px; overflow: hidden; background: #f7f7f5; color: #18181b; font-family: "Segoe UI", sans-serif; }
+    section { display: none; height: 720px; }
+    html[data-scene="1"] [data-shot="1"], html[data-scene="2"] [data-shot="2"] { display: grid; grid-template-columns: 230px 1fr; }
+    nav { background: white; border-right: 1px solid #e7e5e4; padding: 22px 14px; }
+    nav strong { display: block; margin: 0 10px 18px; }
+    nav span { display: block; border-radius: 10px; padding: 9px 10px; color: #57534e; }
+    nav .on { background: #18181b; color: white; }
+    main { padding: 28px 32px; }
+    h1 { margin: 0; font-size: 32px; }
+    p.dek { color: #78716c; }
+    ul { list-style: none; margin: 18px 0 0; padding: 0; background: white; border: 1px solid #e7e5e4; border-radius: 16px; overflow: hidden; }
+    li { display: grid; grid-template-columns: 1fr auto; gap: 12px; padding: 16px 18px; border-top: 1px solid #f0eeec; }
+    li:first-child { border-top: 0; background: #fafaf9; }
+    small { color: #78716c; }
+    .badge { border: 1px solid #e7e5e4; border-radius: 6px; padding: 2px 6px; font-size: 11px; letter-spacing: .04em; }
+    article { background: white; border: 1px solid #e7e5e4; border-radius: 16px; padding: 18px 20px; margin-top: 16px; }
+    h2 { margin: 0 0 12px; font-size: 18px; }
+    .row { display: flex; justify-content: space-between; gap: 16px; padding: 11px 0; border-top: 1px solid #f0eeec; }
+    .ok { color: #166534; } .gap { color: #1d4ed8; } .ask { color: #78716c; }
+  </style>
+</head>
+<body>
+  <section data-shot="1">
+    <nav>
+      <strong>Jopper</strong>
+      <span>Panoramica</span><span class="on">Offerte</span><span>Candidature</span><span>Colloqui</span><span>Ricerche</span><span>Profilo</span><span>Impostazioni</span>
+    </nav>
+    <main>
+      <h1>Offerte</h1>
+      <p class="dek">Profilo dimostrativo · Giulia Bianchi. Nessun curriculum personale.</p>
+      <ul>
+        <li><div><b>Senior Backend Engineer, Payments</b><br /><small>LumenPay · Milano · Ibrido</small></div><span class="badge">GREENHOUSE</span></li>
+        <li><div><b>Platform Engineer</b><br /><small>Northwind Logistics · Remote, EU</small></div><span class="badge">LEVER</span></li>
+        <li><div><b>Frontend Lead (React)</b><br /><small>Atelier Studio · Roma · In sede</small></div><span class="badge">URL</span></li>
+      </ul>
+    </main>
+  </section>
+  <section data-shot="2">
+    <nav>
+      <strong>Jopper</strong>
+      <span>Panoramica</span><span class="on">Offerte</span><span>Candidature</span><span>Colloqui</span><span>Ricerche</span><span>Profilo</span><span>Impostazioni</span>
+    </nav>
+    <main>
+      <h1>Senior Backend Engineer, Payments</h1>
+      <p class="dek">LumenPay · valutazione euristica locale sul profilo dimostrativo</p>
+      <article>
+        <h2>Fit report</h2>
+        <div class="row"><span>5 anni di backend, idealmente Go</span><b class="ok">Coperto</b></div>
+        <div class="row"><span>Kubernetes e PostgreSQL in produzione</span><b class="ok">Coperto</b></div>
+        <div class="row"><span>Inglese</span><b class="ok">Coperto</b></div>
+        <div class="row"><span>Kafka o un sistema di eventi analogo</span><b class="gap">Trasferibile</b></div>
+        <div class="row"><span>Esperienza PCI-DSS</span><b class="ask">Da verificare</b></div>
+      </article>
+    </main>
+  </section>
+</body>
+</html>

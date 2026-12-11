@@ -1,0 +1,39 @@
+---
+import { profile } from "../data/profile";
+import type { Lang } from "../data/projects";
+import { withBase } from "../lib/paths";
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const ui = {
+  it: { title: "Profilo", cv: "Curriculum in italiano", cvOther: "Curriculum in inglese", certs: "Certificazioni" },
+  en: { title: "Profile", cv: "CV in English", cvOther: "CV in Italian", certs: "Certifications" },
+}[lang];
+---
+
+<article class="page">
+  <p class="kicker">{ui.title}</p>
+  <h1 class="case-title">{profile.name}</h1>
+  <div class="portrait-row">
+    <img src={withBase(`/${profile.portrait}`)} alt={profile.name} width="96" height="96" />
+    <p class="lead">{profile.bio[lang]}</p>
+  </div>
+  <div class="actions">
+    <a href={withBase(`/${profile.cv[lang]}`)}>{ui.cv}</a>
+    <a class="secondary" href={withBase(`/${profile.cv[lang === "it" ? "en" : "it"]}`)}>{ui.cvOther}</a>
+    <a class="secondary" href={`mailto:${profile.email}`}>{profile.email}</a>
+    <a class="secondary" href={profile.linkedin} rel="noreferrer">LinkedIn</a>
+  </div>
+  <h2>{ui.certs}</h2>
+  <div class="certs">
+    {profile.certifications.map((item) => (
+      <a class="card cert" href={item.href.startsWith("http") ? item.href : withBase(`/${item.href}`)} rel={item.href.startsWith("http") ? "noreferrer" : undefined}>
+        <img src={withBase(`/${item.image}`)} alt="" width="72" height="72" />
+        <span>
+          <strong>{item.title}</strong>
+          <span>{item.issuer}</span>
+        </span>
+      </a>
+    ))}
+  </div>
+</article>

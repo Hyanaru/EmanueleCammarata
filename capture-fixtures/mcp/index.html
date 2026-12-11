@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="it" data-scene="1">
+<head>
+  <meta charset="utf-8" />
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; width: 1280px; height: 720px; overflow: hidden; background: #f5f3ff; color: #1e1633; font-family: "Segoe UI", sans-serif; }
+    section { display: none; height: 720px; padding: 28px; }
+    html[data-scene="1"] [data-shot="1"], html[data-scene="2"] [data-shot="2"] { display: grid; grid-template-columns: 360px 1fr; gap: 18px; }
+    .panel { background: white; border-radius: 24px; padding: 20px; border: 1px solid #e4def8; }
+    h1 { margin: 0 0 8px; font-size: 28px; }
+    button { display: block; width: 100%; text-align: left; margin-top: 8px; border-radius: 12px; border: 1px solid #e4def8; background: #faf8ff; padding: 12px; font: 15px "Segoe UI", sans-serif; }
+    .on { background: #5b21b6; color: white; border-color: #5b21b6; }
+    pre { margin: 0; font-size: 18px; line-height: 1.55; white-space: pre-wrap; }
+    .muted { color: #6b6280; }
+  </style>
+</head>
+<body>
+  <section data-shot="1">
+    <div class="panel">
+      <h1>Laboratorio MCP</h1>
+      <p class="muted">Strumenti sul dataset fittizio</p>
+      <button>list_open_days</button>
+      <button class="on">slots_for_date</button>
+      <button>reservations_for_date</button>
+      <button>reservation_counts</button>
+    </div>
+    <div class="panel">
+      <p class="muted">Argomento</p>
+      <pre>date: 2026-06-14</pre>
+    </div>
+  </section>
+  <section data-shot="2">
+    <div class="panel">
+      <h1>Laboratorio MCP</h1>
+      <button>list_open_days</button>
+      <button class="on">slots_for_date</button>
+      <button>reservations_for_date</button>
+      <button>reservation_counts</button>
+    </div>
+    <div class="panel">
+      <p class="muted">Risultato · 14 giugno 2026</p>
+      <pre>mattina
+posti rimasti 8 su 12
+
+pomeriggio
+posti rimasti 3 su 12</pre>
+    </div>
+  </section>
+</body>
+</html>

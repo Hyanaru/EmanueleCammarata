@@ -1,0 +1,20 @@
+---
+import { withBase } from "../lib/paths";
+
+interface Props {
+  slug: string;
+  shot: "one" | "two";
+  alt: string;
+  eager?: boolean;
+  sizes?: string;
+}
+
+const { slug, shot, alt, eager = false, sizes = "(min-width: 1024px) 40rem, 100vw" } = Astro.props;
+const file = (suffix: string) => withBase(`/media/projects/${slug}/${shot}${suffix}`);
+---
+
+<picture>
+  <source type="image/avif" srcset={`${file("-720.avif")} 720w, ${file(".avif")} 1280w`} sizes={sizes} />
+  <source type="image/webp" srcset={`${file("-720.webp")} 720w, ${file(".webp")} 1280w`} sizes={sizes} />
+  <img src={file(".webp")} alt={alt} width="1280" height="720" loading={eager ? "eager" : "lazy"} decoding="async" />
+</picture>

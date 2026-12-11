@@ -1,0 +1,15 @@
+---
+import Base from "../layouts/Base.astro";
+import SiteHeader from "../components/SiteHeader.astro";
+import ProjectBoard from "../components/ProjectBoard.astro";
+import { assertCatalog } from "../data/projects";
+
+assertCatalog();
+const description = "Portfolio di Emanuele Cammarata: Alexandra, Jopper, BookEasy, Lex11 e MCP.";
+---
+
+<Base title="Emanuele Cammarata" description={description} lang="it" path="/" alternateIt="/" alternateEn="/en/">
+  <SiteHeader lang="it" alternatePath="/en/" />
+  <ProjectBoard lang="it" />
+  <footer class="site-footer">Emanuele Cammarata</footer>
+</Base>

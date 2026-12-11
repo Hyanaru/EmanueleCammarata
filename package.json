@@ -1,0 +1,25 @@
+{
+  "name": "emanuele-cammarata",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview --host 127.0.0.1 --port 4321",
+    "check": "astro check",
+    "validate": "node scripts/validate-content.mjs",
+    "capture": "node scripts/capture.mjs",
+    "test:e2e": "playwright test",
+    "prebuild": "node scripts/validate-content.mjs"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.6.1",
+    "astro": "^5.16.6"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.6",
+    "@playwright/test": "^1.57.0",
+    "sharp": "^0.34.5",
+    "typescript": "^5.9.3"
+  }
+}

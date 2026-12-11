@@ -1,0 +1,212 @@
+---
+import MediaFrame from "./MediaFrame.astro";
+import { board } from "../data/layout";
+import { profile } from "../data/profile";
+import { projects, type Lang } from "../data/projects";
+import { profilePath, projectPath, withBase } from "../lib/paths";
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const ui = {
+  it: {
+    intro: "Sono Emanuele. Progetto software e architetture cloud.",
+    dek: "Cinque prodotti, dal più personale al laboratorio: un assistente locale, una ricerca di lavoro supervisionata, una prenotazione a capienza limitata, una postazione per la prestazione energetica e un server MCP.",
+    explore: "Esplora i 5 progetti",
+    contact: "Contatti",
+    contactText: "Scrivimi o apri il profilo LinkedIn.",
+    profile: "Profilo, CV e certificazioni",
+    reconstruction: "Ricostruzione dimostrativa",
+    boardHelp: "Sulla bacheca puoi trascinare per spostarti. L’indice numerato apre ogni progetto anche da tastiera.",
+  },
+  en: {
+    intro: "I’m Emanuele. I design software and cloud architectures.",
+    dek: "Five products, from the most personal to the lab: a local assistant, a supervised job search, capacity-limited booking, an energy-performance workstation, and an MCP server.",
+    explore: "Explore the 5 projects",
+    contact: "Contact",
+    contactText: "Write to me or open the LinkedIn profile.",
+    profile: "Profile, CV, and certifications",
+    reconstruction: "Demonstration reconstruction",
+    boardHelp: "Drag the board to look around. The numbered index reaches every project from the keyboard as well.",
+  },
+}[lang];
+
+const place = (key: keyof typeof board.items) => {
+  const box = board.items[key];
+  return `--x:${box.x}px;--y:${box.y}px;--w:${box.w}px;--h:${box.h}px`;
+};
+---
+
+<main id="contenuto" class="home">
+  <p class="sr-only">{ui.boardHelp}</p>
+  <div class="viewport" data-pan-viewport tabindex="0" aria-label={lang === "it" ? "Bacheca dei progetti" : "Project board"}>
+    <div class="surface" data-pan-surface>
+      <section class="intro placed" style={place("intro")}>
+        <h1>{ui.intro}</h1>
+        <p>{ui.dek}</p>
+      </section>
+
+      <a class="card placed" id="alexandra" style={`${place("alexandra")};--accent:${projects[0].accent}`} href={withBase(projectPath(lang, "alexandra"))}>
+        <div class="card-body">
+          <p class="kicker">01 · {projects[0].copy[lang].kicker}</p>
+          <h2>{projects[0].name}</h2>
+          <p>{projects[0].copy[lang].summary}</p>
+        </div>
+        <div class="media">
+          <MediaFrame slug="alexandra" shot="one" alt={projects[0].copy[lang].imageAlt[0]} eager={true} />
+        </div>
+      </a>
+
+      <nav id="indice" class="dock" aria-label={ui.explore} data-dock>
+        <p>{ui.explore}</p>
+        <ol>
+          {projects.map((project) => (
+            <li>
+              <a href={`#${project.slug}`}>
+                <span>{project.order}</span>
+                <span>{project.name}</span>
+              </a>
+            </li>
+          ))}
+        </ol>
+      </nav>
+
+      <section class="card contact-card placed" id="contatti" style={place("contact")}>
+        <p class="kicker">{ui.contact}</p>
+        <h2>{ui.contact}</h2>
+        <p>{ui.contactText}</p>
+        <p><a href={`mailto:${profile.email}`}>{profile.email}</a></p>
+        <p><a href={profile.linkedin} rel="noreferrer">LinkedIn</a></p>
+      </section>
+
+      {projects.slice(1).map((project) => (
+        <a class="card placed" id={project.slug} style={`${place(project.slug as keyof typeof board.items)};--accent:${project.accent}`} href={withBase(projectPath(lang, project.slug))}>
+          <div class="card-body">
+            <p class="kicker">0{project.order} · {project.copy[lang].kicker}</p>
+            <h2>{project.name}</h2>
+            <p>{project.copy[lang].summary}</p>
+            {project.reconstruction ? <span class="reconstruction">{ui.reconstruction}</span> : null}
+          </div>
+          <div class="media">
+            <MediaFrame slug={project.slug} shot="one" alt={project.copy[lang].imageAlt[0]} />
+          </div>
+        </a>
+      ))}
+
+      <a class="card profile-card placed" style={place("profile")} href={withBase(profilePath(lang))}>
+        <img src={withBase(`/${profile.portrait}`)} alt={profile.name} width="72" height="72" />
+        <div>
+          <p class="kicker">{lang === "it" ? "Profilo" : "Profile"}</p>
+          <h2>{ui.profile}</h2>
+        </div>
+      </a>
+    </div>
+  </div>
+</main>
+
+<script>
+  const desktop = window.matchMedia("(min-width: 1024px)");
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const viewport = document.querySelector<HTMLElement>("[data-pan-viewport]");
+  const surface = document.querySelector<HTMLElement>("[data-pan-surface]");
+  const dock = document.querySelector<HTMLElement>("[data-dock]");
+  if (!viewport || !surface || !dock) throw new Error("Board markup is missing.");
+  const marker = document.createElement("span");
+  marker.hidden = true;
+  dock.after(marker);
+
+  let panX = 0;
+  let panY = 0;
+  let drag: { id: number; x: number; y: number; panX: number; panY: number; moved: boolean } | null = null;
+
+  const limits = () => ({
+    minX: Math.min(0, viewport.clientWidth - surface.offsetWidth),
+    minY: Math.min(0, viewport.clientHeight - surface.offsetHeight),
+  });
+
+  const setPan = (x: number, y: number) => {
+    const limit = limits();
+    panX = Math.max(limit.minX, Math.min(0, x));
+    panY = Math.max(limit.minY, Math.min(0, y));
+    surface.classList.toggle("is-animated", !drag && !reduced.matches);
+    surface.style.transform = `translate(${panX}px, ${panY}px)`;
+  };
+
+  const enable = () => {
+    document.documentElement.classList.add("board-ready");
+    document.body.append(dock);
+    setPan(panX, panY);
+  };
+  const disable = () => {
+    document.documentElement.classList.remove("board-ready");
+    marker.before(dock);
+    surface.style.transform = "";
+  };
+
+  const focusCard = (id: string) => {
+    const card = document.getElementById(id);
+    if (!card) return;
+    if (desktop.matches) {
+      setPan(viewport.clientWidth / 2 - (card.offsetLeft + card.offsetWidth / 2), viewport.clientHeight / 2 - (card.offsetTop + card.offsetHeight / 2));
+    }
+    card.focus();
+  };
+
+  dock.addEventListener("click", (event) => {
+    const link = (event.target as Element).closest("a");
+    if (!link) return;
+    const id = link.getAttribute("href")?.slice(1);
+    if (!id) return;
+    if (desktop.matches) event.preventDefault();
+    focusCard(id);
+  });
+
+  viewport.addEventListener("pointerdown", (event) => {
+    if (!desktop.matches || event.button !== 0) return;
+    if ((event.target as Element).closest("a, button, input, textarea")) return;
+    drag = { id: event.pointerId, x: event.clientX, y: event.clientY, panX, panY, moved: false };
+    viewport.classList.add("is-grabbing");
+    viewport.setPointerCapture(event.pointerId);
+  });
+  viewport.addEventListener("pointermove", (event) => {
+    if (!drag || drag.id !== event.pointerId) return;
+    const dx = event.clientX - drag.x;
+    const dy = event.clientY - drag.y;
+    if (Math.abs(dx) + Math.abs(dy) > 4) drag.moved = true;
+    setPan(drag.panX + dx, drag.panY + dy);
+  });
+  const endDrag = (event: PointerEvent) => {
+    if (!drag || drag.id !== event.pointerId) return;
+    drag = null;
+    viewport.classList.remove("is-grabbing");
+  };
+  viewport.addEventListener("pointerup", endDrag);
+  viewport.addEventListener("pointercancel", endDrag);
+  viewport.addEventListener("wheel", (event) => {
+    if (!desktop.matches) return;
+    event.preventDefault();
+    setPan(panX - event.deltaX, panY - event.deltaY);
+  }, { passive: false });
+  viewport.addEventListener("keydown", (event) => {
+    if (!desktop.matches) return;
+    const step = event.shiftKey ? 180 : 80;
+    const moves: Record<string, [number, number]> = {
+      ArrowLeft: [step, 0],
+      ArrowRight: [-step, 0],
+      ArrowUp: [0, step],
+      ArrowDown: [0, -step],
+    };
+    if (moves[event.key]) {
+      event.preventDefault();
+      setPan(panX + moves[event.key][0], panY + moves[event.key][1]);
+    }
+    if (/^[1-5]$/.test(event.key)) {
+      event.preventDefault();
+      focusCard(["alexandra", "jopper", "bookeasy", "lex11", "mcp"][Number(event.key) - 1]);
+    }
+  });
+
+  const sync = () => (desktop.matches ? enable() : disable());
+  desktop.addEventListener("change", sync);
+  window.addEventListener("resize", () => { if (desktop.matches) setPan(panX, panY); });
+  sync();
+</script>

@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.astro/
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
+capture-fixtures/output/
+public/media/projects/**/raw/
+public/media/projects/**/*.png
+.DS_Store
+*.log

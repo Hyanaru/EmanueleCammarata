@@ -1,0 +1,51 @@
+---
+import "../styles/global.css";
+import { absoluteUrl, withBase } from "../lib/paths";
+
+interface Props {
+  title: string;
+  description: string;
+  lang: "it" | "en";
+  path: string;
+  alternateIt: string;
+  alternateEn: string;
+  image?: string;
+}
+
+const { title, description, lang, path, alternateIt, alternateEn, image = "media/projects/alexandra/one.webp" } = Astro.props;
+const canonical = absoluteUrl(path, Astro.site);
+const imageUrl = absoluteUrl(image.startsWith("/") ? image : `/${image}`, Astro.site);
+const itUrl = absoluteUrl(alternateIt, Astro.site);
+const enUrl = absoluteUrl(alternateEn, Astro.site);
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="it" href={itUrl} />
+    <link rel="alternate" hreflang="en" href={enUrl} />
+    <link rel="alternate" hreflang="x-default" href={itUrl} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={imageUrl} />
+    <meta property="og:locale" content={lang === "it" ? "it_IT" : "en_US"} />
+    <link rel="icon" href={withBase("/favicon.svg")} type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,560;9..144,640&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet" />
+    <script is:inline>
+      if (window.matchMedia("(min-width: 1024px)").matches) document.documentElement.classList.add("board-ready");
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#contenuto">{lang === "it" ? "Vai al contenuto" : "Skip to content"}</a>
+    <slot />
+  </body>
+</html>
