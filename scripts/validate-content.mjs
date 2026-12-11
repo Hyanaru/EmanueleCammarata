@@ -45,7 +45,7 @@ for (const file of [
   "public/documents/certifications/microservices-professional.pdf",
   "public/documents/certifications/machine-learning.pdf",
   "public/documents/certifications/artificial-intelligence.pdf",
-  "public/images/portrait.png",
+  "public/images/portrait.jpg",
   "public/images/certifications/aws.png",
 ]) {
   if (!existsSync(path.join(root, file))) fail(`Missing published document: ${file}`);

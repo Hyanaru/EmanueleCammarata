@@ -6,7 +6,7 @@ export const profile = {
   },
   email: "emanuele.cammarata01@gmail.com",
   linkedin: "https://www.linkedin.com/in/emanuele-cammarata-620442107/",
-  portrait: "images/portrait.png",
+  portrait: "images/portrait.jpg",
   cv: {
     it: "documents/cv-it.pdf",
     en: "documents/cv-en.pdf",

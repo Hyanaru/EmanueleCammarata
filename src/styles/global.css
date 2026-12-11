@@ -152,7 +152,7 @@ button, a, summary { -webkit-tap-highlight-color: transparent; }
   border: 0;
 }
 .profile-card { display: grid; grid-template-columns: auto 1fr; gap: 0.9rem; align-items: center; text-decoration: none; color: inherit; }
-.profile-card img { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; }
+.profile-card img { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; object-position: center 18%; }
 .dock {
   position: sticky;
   top: var(--header);
@@ -235,8 +235,8 @@ video { background: #16130f; aspect-ratio: 16 / 9; }
   text-decoration: none;
 }
 .cert img { width: 72px; height: 72px; object-fit: contain; }
-.portrait-row { display: grid; grid-template-columns: 96px 1fr; gap: 1rem; align-items: center; margin: 1rem 0 1.4rem; }
-.portrait-row img { width: 96px; height: 96px; border-radius: 50%; object-fit: cover; }
+.portrait-row { display: grid; grid-template-columns: min(220px, 46vw) 1fr; gap: 1.1rem; align-items: center; margin: 1rem 0 1.4rem; }
+.portrait-row img { width: 100%; aspect-ratio: 4 / 5; height: auto; border-radius: 28px; object-fit: cover; object-position: center 16%; }
 .actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
 .actions a { text-decoration: none; background: var(--ink); color: white; border-radius: 999px; padding: 0.65rem 0.9rem; }
 .actions a.secondary { background: transparent; color: var(--ink); border: 1px solid var(--line); }

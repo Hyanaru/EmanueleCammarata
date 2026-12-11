@@ -79,7 +79,7 @@ test("profilo, curriculum e certificazioni rispondono", async ({ page }) => {
     "documents/cv-it.pdf",
     "documents/cv-en.pdf",
     "documents/certifications/artificial-intelligence.pdf",
-    "images/portrait.png",
+    "images/portrait.jpg",
     "images/certifications/aws.png",
   ]) {
     expect((await page.request.get(asset)).ok()).toBeTruthy();
