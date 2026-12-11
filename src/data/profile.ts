@@ -7,10 +7,6 @@ export const profile = {
   email: "emanuele.cammarata01@gmail.com",
   linkedin: "https://www.linkedin.com/in/emanuele-cammarata-620442107/",
   portrait: "images/portrait.jpg",
-  cv: {
-    it: "documents/cv-it.pdf",
-    en: "documents/cv-en.pdf",
-  },
   bio: {
     it: "Progetto software e architetture cloud. Mi interessano gli incarichi in cui un cambiamento è concreto: un prodotto usabile, un confine chiaro sui dati e un piano che si possa costruire.",
     en: "I design software and cloud architectures. I look for work where a change is concrete: a product people can use, a clear boundary around data, and a plan that can actually be built.",

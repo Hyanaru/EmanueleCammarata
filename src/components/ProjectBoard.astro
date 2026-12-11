@@ -15,7 +15,7 @@ const ui = {
     chip2: "Cloud architect",
     email: "Scrivimi",
     explore: "Esplora i 5 progetti",
-    profile: "Profilo, CV e certificazioni",
+    profile: "Profilo e certificazioni",
     reconstruction: "Ricostruzione dimostrativa",
     boardHelp: "I tasti da 1 a 5 portano al progetto corrispondente. Ogni scheda è anche un link.",
   },
@@ -27,7 +27,7 @@ const ui = {
     chip2: "Cloud architect",
     email: "Email me",
     explore: "Explore the 5 projects",
-    profile: "Profile, CV, and certifications",
+    profile: "Profile and certifications",
     reconstruction: "Demonstration reconstruction",
     boardHelp: "Keys 1 to 5 jump to the matching project. Every card is also a link.",
   },
@@ -59,35 +59,39 @@ const ui = {
   </section>
 
   <section id="progetti" class="projects">
-    <h2>{ui.explore}</h2>
-    <nav id="indice" aria-label={ui.explore}>
-      <ol>
-        {projects.map((project) => (
-          <li>
-            <a href={`#${project.slug}`}>
-              <span>{project.order}</span>
-              <span>{project.name}</span>
-            </a>
-          </li>
-        ))}
-      </ol>
-    </nav>
+    <div class="projects-head">
+      <h2>{ui.explore}</h2>
+      <nav id="indice" aria-label={ui.explore}>
+        <ol>
+          {projects.map((project) => (
+            <li>
+              <a href={`#${project.slug}`}>
+                <span>{project.order}</span>
+                <span>{project.name}</span>
+              </a>
+            </li>
+          ))}
+        </ol>
+      </nav>
+    </div>
 
     {projects.map((project) => (
       <a class="work" id={project.slug} href={withBase(projectPath(lang, project.slug))}>
-        <div class="work-media">
+        <div class="work-media" transition:name={project.slug}>
           <MediaFrame slug={project.slug} shot="one" alt={project.copy[lang].imageAlt[0]} eager={project.order === 1} sizes="(min-width: 900px) 80rem, 100vw" />
           <span class="badge">0{project.order}</span>
         </div>
-        <h3>{project.name}</h3>
-        <p>{project.copy[lang].summary}</p>
-        {project.reconstruction ? <p class="reconstruction">{ui.reconstruction}</p> : null}
+        <div class="work-copy">
+          <h3>{project.name}</h3>
+          <p>{project.copy[lang].summary}</p>
+          {project.reconstruction ? <p class="reconstruction">{ui.reconstruction}</p> : null}
+        </div>
       </a>
     ))}
   </section>
 
   <a class="about" href={withBase(profilePath(lang))}>
-    <img src={withBase(`/${profile.portrait}`)} alt="" width="400" height="400" />
+    <img transition:name="portrait" src={withBase(`/${profile.portrait}`)} alt="" width="400" height="400" />
     <div>
       <p class="kicker">{lang === "it" ? "Profilo" : "Profile"}</p>
       <h2>{ui.profile}</h2>
@@ -97,12 +101,17 @@ const ui = {
 </main>
 
 <script>
-  const viewport = document.querySelector<HTMLElement>("[data-pan-viewport]");
-  if (!viewport) throw new Error("Project list is missing.");
   const ids = ["alexandra", "jopper", "bookeasy", "lex11", "mcp"];
-  viewport.addEventListener("keydown", (event) => {
-    if (!/^[1-5]$/.test(event.key)) return;
-    event.preventDefault();
-    document.getElementById(ids[Number(event.key) - 1])?.focus();
-  });
+  const bindKeys = () => {
+    const viewport = document.querySelector<HTMLElement>("[data-pan-viewport]");
+    if (!viewport || viewport.dataset.keys === "ready") return;
+    viewport.dataset.keys = "ready";
+    viewport.addEventListener("keydown", (event) => {
+      if (!/^[1-5]$/.test(event.key)) return;
+      event.preventDefault();
+      document.getElementById(ids[Number(event.key) - 1])?.focus();
+    });
+  };
+  bindKeys();
+  document.addEventListener("astro:page-load", bindKeys);
 </script>

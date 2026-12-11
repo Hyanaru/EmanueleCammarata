@@ -6,8 +6,8 @@ import { withBase } from "../lib/paths";
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const ui = {
-  it: { title: "Profilo", cv: "Curriculum in italiano", cvOther: "Curriculum in inglese", certs: "Certificazioni" },
-  en: { title: "Profile", cv: "CV in English", cvOther: "CV in Italian", certs: "Certifications" },
+  it: { title: "Profilo", certs: "Certificazioni" },
+  en: { title: "Profile", certs: "Certifications" },
 }[lang];
 ---
 
@@ -15,13 +15,11 @@ const ui = {
   <p class="kicker">{ui.title}</p>
   <h1 class="case-title">{profile.name}</h1>
   <div class="portrait-row">
-    <img src={withBase(`/${profile.portrait}`)} alt={profile.name} width="400" height="400" />
+    <img transition:name="portrait" src={withBase(`/${profile.portrait}`)} alt={profile.name} width="400" height="400" />
     <p class="lead">{profile.bio[lang]}</p>
   </div>
   <div class="actions">
-    <a href={withBase(`/${profile.cv[lang]}`)}>{ui.cv}</a>
-    <a class="secondary" href={withBase(`/${profile.cv[lang === "it" ? "en" : "it"]}`)}>{ui.cvOther}</a>
-    <a class="secondary" href={`mailto:${profile.email}`}>{profile.email}</a>
+    <a href={`mailto:${profile.email}`}>{profile.email}</a>
     <a class="secondary" href={profile.linkedin} rel="noreferrer">LinkedIn</a>
   </div>
   <h2>{ui.certs}</h2>

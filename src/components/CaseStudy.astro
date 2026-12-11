@@ -46,7 +46,7 @@ const labels = {
 const videoId = `${project.slug}-demo`;
 ---
 
-<article class="page">
+<article class="page case">
   <p><a class="back" href={withBase(lang === "it" ? "/" : "/en/")}>{labels.back}</a></p>
   <p class="kicker" style={`--accent:${project.accent}`}>0{project.order} · {copy.kicker}</p>
   <h1 class="case-title">{project.name}</h1>
@@ -62,7 +62,7 @@ const videoId = `${project.slug}-demo`;
 
   <section class="demo" aria-labelledby={`${videoId}-title`}>
     <h2 id={`${videoId}-title`}>{labels.demo}</h2>
-    <div class="player">
+    <div class="player" transition:name={project.slug}>
       <video
         id={videoId}
         poster={withBase(`/media/projects/${project.slug}/one.webp`)}
@@ -98,22 +98,28 @@ const videoId = `${project.slug}-demo`;
 </article>
 
 <script>
-  document.querySelectorAll<HTMLButtonElement>("[data-video-toggle]").forEach((button) => {
-    const video = document.getElementById(button.getAttribute("aria-controls") || "") as HTMLVideoElement | null;
-    if (!video) return;
-    const playLabel = button.textContent || "Play";
-    const pauseLabel = document.documentElement.lang === "it" ? "Pausa" : "Pause";
-    const render = () => {
-      const playing = !video.paused && !video.ended;
-      button.textContent = playing ? pauseLabel : playLabel;
-      button.setAttribute("aria-pressed", String(playing));
-    };
-    button.addEventListener("click", () => {
-      if (video.paused || video.ended) void video.play();
-      else video.pause();
+  const bindVideos = () => {
+    document.querySelectorAll<HTMLButtonElement>("[data-video-toggle]").forEach((button) => {
+      if (button.dataset.bound === "ready") return;
+      const video = document.getElementById(button.getAttribute("aria-controls") || "") as HTMLVideoElement | null;
+      if (!video) return;
+      button.dataset.bound = "ready";
+      const playLabel = button.textContent || "Play";
+      const pauseLabel = document.documentElement.lang === "it" ? "Pausa" : "Pause";
+      const render = () => {
+        const playing = !video.paused && !video.ended;
+        button.textContent = playing ? pauseLabel : playLabel;
+        button.setAttribute("aria-pressed", String(playing));
+      };
+      button.addEventListener("click", () => {
+        if (video.paused || video.ended) void video.play();
+        else video.pause();
+      });
+      video.addEventListener("play", render);
+      video.addEventListener("pause", render);
+      video.addEventListener("ended", render);
     });
-    video.addEventListener("play", render);
-    video.addEventListener("pause", render);
-    video.addEventListener("ended", render);
-  });
+  };
+  bindVideos();
+  document.addEventListener("astro:page-load", bindVideos);
 </script>

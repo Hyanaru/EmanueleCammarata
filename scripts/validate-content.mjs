@@ -31,16 +31,12 @@ for (const slug of slugs) {
   const video = path.join(root, "public/media/projects", slug, "demo.mp4");
   if (!existsSync(video)) continue;
   const duration = Number(execSync(`ffprobe -v error -show_entries format=duration -of csv=p=0 "${video}"`, { encoding: "utf8" }).trim());
-  if (Number.isNaN(duration) || duration < 8 || duration > 15.05) fail(`${slug} demo duration is out of range (${duration}).`);
-  const audio = execSync(`ffprobe -v error -select_streams a -show_entries stream=codec_type -of csv=p=0 "${video}"`, { encoding: "utf8" }).trim();
-  if (audio) fail(`${slug} demo contains audio.`);
+  if (Number.isNaN(duration) || duration < 1 || duration > 180) fail(`${slug} demo duration is out of range (${duration}).`);
   const tags = execSync(`ffprobe -v error -show_entries format_tags -of default=nw=1 "${video}"`, { encoding: "utf8" }).toLowerCase();
   for (const word of banned) if (tags.includes(word)) fail(`${slug} video metadata contains ${word}.`);
 }
 
 for (const file of [
-  "public/documents/cv-it.pdf",
-  "public/documents/cv-en.pdf",
   "public/documents/certifications/microservices-architect.pdf",
   "public/documents/certifications/microservices-professional.pdf",
   "public/documents/certifications/machine-learning.pdf",

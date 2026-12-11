@@ -72,12 +72,11 @@ test("la tastiera raggiunge un progetto sulla bacheca", async ({ page }, info) =
   await expect(page).toHaveURL(/\/EmanueleCammarata\/progetti\/mcp\/?$/);
 });
 
-test("profilo, curriculum e certificazioni rispondono", async ({ page }) => {
+test("profilo e certificazioni rispondono", async ({ page }) => {
   await page.goto("profilo/");
   await expect(page.getByRole("heading", { level: 1, name: "Emanuele Cammarata" })).toBeVisible();
+  await expect(page.getByRole("link", { name: /Curriculum|CV/ })).toHaveCount(0);
   for (const asset of [
-    "documents/cv-it.pdf",
-    "documents/cv-en.pdf",
     "documents/certifications/artificial-intelligence.pdf",
     "images/portrait.jpg",
     "images/certifications/aws.png",
