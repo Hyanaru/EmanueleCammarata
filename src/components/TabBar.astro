@@ -1,0 +1,36 @@
+---
+import { homePath, profilePath, withBase } from "../lib/paths";
+
+interface Props {
+  lang: "it" | "en";
+  current: "home" | "profile" | "project";
+}
+const { lang, current } = Astro.props;
+const home = withBase(homePath(lang));
+const items = [
+  { id: "home", href: home, label: "Home", icon: "home" },
+  { id: "project", href: `${home}#progetti`, label: lang === "it" ? "Progetti" : "Projects", icon: "grid" },
+  { id: "profile", href: withBase(profilePath(lang)), label: lang === "it" ? "Profilo" : "Profile", icon: "person" },
+  { id: "contact", href: `${home}#contatti`, label: lang === "it" ? "Contatti" : "Contact", icon: "mail" },
+] as const;
+---
+
+<nav class="tabbar" aria-label={lang === "it" ? "Sezioni" : "Sections"}>
+  {items.map((item) => (
+    <a href={item.href} aria-current={item.id === current ? "page" : undefined} aria-label={item.label}>
+      {item.icon === "home" && (
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-5v-6H10v6H5a1 1 0 0 1-1-1v-9.5Z" /></svg>
+      )}
+      {item.icon === "grid" && (
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4V4Zm9 0h7v7h-7V4ZM4 13h7v7H4v-7Zm9 0h7v7h-7v-7Z" /></svg>
+      )}
+      {item.icon === "person" && (
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0-4-4 4 4 0 0 0 4 4Zm0 2c-4.4 0-8 2.2-8 5v1h16v-1c0-2.8-3.6-5-8-5Z" /></svg>
+      )}
+      {item.icon === "mail" && (
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5h15A1.5 1.5 0 0 1 21 6.5v11a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5v-11Zm1.8.8 7.2 5.1 7.2-5.1" /></svg>
+      )}
+      <span>{item.label}</span>
+    </a>
+  ))}
+</nav>

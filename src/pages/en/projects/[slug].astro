@@ -2,6 +2,7 @@
 import Base from "../../../layouts/Base.astro";
 import SiteHeader from "../../../components/SiteHeader.astro";
 import CaseStudy from "../../../components/CaseStudy.astro";
+import TabBar from "../../../components/TabBar.astro";
 import { assertCatalog, projects, type Project } from "../../../data/projects";
 import { projectPath } from "../../../lib/paths";
 
@@ -26,4 +27,5 @@ const { project } = Astro.props;
   <main id="contenuto">
     <CaseStudy project={project} lang="en" />
   </main>
+  <TabBar lang="en" current="project" />
 </Base>

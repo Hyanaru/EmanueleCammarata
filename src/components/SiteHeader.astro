@@ -1,6 +1,6 @@
 ---
 import { profile } from "../data/profile";
-import { homePath, profilePath, withBase } from "../lib/paths";
+import { homePath, withBase } from "../lib/paths";
 
 interface Props {
   lang: "it" | "en";
@@ -9,17 +9,15 @@ interface Props {
 const { lang, alternatePath } = Astro.props;
 const other = lang === "it" ? "en" : "it";
 const copy = {
-  it: { contact: "Contatti", profile: "Profilo", lang: "English", langLabel: "Passa all’inglese" },
-  en: { contact: "Contact", profile: "Profile", lang: "Italiano", langLabel: "Switch to Italian" },
+  it: { lang: "EN", langLabel: "Passa all’inglese" },
+  en: { lang: "IT", langLabel: "Switch to Italian" },
 }[lang];
 ---
 
 <header class="site-header">
-  <a class="brand" href={withBase(homePath(lang))}>{profile.name}</a>
-  <p class="role">{profile.role[lang]}</p>
-  <nav class="header-nav" aria-label={lang === "it" ? "Sezioni" : "Sections"}>
-    <a href={`${withBase(homePath(lang))}#contatti`}>{copy.contact}</a>
-    <a href={withBase(profilePath(lang))}>{copy.profile}</a>
-    <a class="lang" href={withBase(alternatePath)} hrefLang={other} aria-label={copy.langLabel}>{copy.lang}</a>
-  </nav>
+  <a class="brand" href={withBase(homePath(lang))}>
+    <span class="mark" aria-hidden="true">EC</span>
+    <span>{profile.name}</span>
+  </a>
+  <a class="lang" href={withBase(alternatePath)} hrefLang={other} aria-label={copy.langLabel}>{copy.lang}</a>
 </header>

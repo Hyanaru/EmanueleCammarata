@@ -39,10 +39,7 @@ const enUrl = absoluteUrl(alternateEn, Astro.site);
     <link rel="icon" href={withBase("/favicon.svg")} type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,560;9..144,640&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet" />
-    <script is:inline>
-      if (window.matchMedia("(min-width: 1024px)").matches) document.documentElement.classList.add("board-ready");
-    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   </head>
   <body>
     <a class="skip" href="#contenuto">{lang === "it" ? "Vai al contenuto" : "Skip to content"}</a>

@@ -2,6 +2,7 @@
 import Base from "../layouts/Base.astro";
 import SiteHeader from "../components/SiteHeader.astro";
 import ProfileView from "../components/ProfileView.astro";
+import TabBar from "../components/TabBar.astro";
 import { profile } from "../data/profile";
 ---
 
@@ -10,4 +11,5 @@ import { profile } from "../data/profile";
   <main id="contenuto">
     <ProfileView lang="it" />
   </main>
+  <TabBar lang="it" current="profile" />
 </Base>
