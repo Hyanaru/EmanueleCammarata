@@ -1,5 +1,4 @@
 ---
-import MediaFrame from "./MediaFrame.astro";
 import type { Lang, Project } from "../data/projects";
 import { projects } from "../data/projects";
 import { projectPath, withBase } from "../lib/paths";
@@ -10,9 +9,6 @@ interface Props {
 }
 const { project, lang } = Astro.props;
 const copy = project.copy[lang];
-const index = projects.findIndex((item) => item.slug === project.slug);
-const previous = projects[index - 1];
-const next = projects[index + 1];
 const labels = {
   it: {
     back: "Home",
@@ -25,8 +21,7 @@ const labels = {
     reconstruction: "Ricostruzione dimostrativa",
     play: "Riproduci",
     pause: "Pausa",
-    previous: "Progetto precedente",
-    next: "Progetto successivo",
+    projects: "Progetti",
   },
   en: {
     back: "Home",
@@ -39,8 +34,7 @@ const labels = {
     reconstruction: "Demonstration reconstruction",
     play: "Play",
     pause: "Pause",
-    previous: "Previous project",
-    next: "Next project",
+    projects: "Projects",
   },
 }[lang];
 const videoId = `${project.slug}-demo`;
@@ -50,6 +44,18 @@ const videoId = `${project.slug}-demo`;
   <p><a class="back" href={withBase(lang === "it" ? "/" : "/en/")}>{labels.back}</a></p>
   <p class="kicker" style={`--accent:${project.accent}`}>0{project.order} · {copy.kicker}</p>
   <h1 class="case-title">{project.name}</h1>
+  <nav class="switch" aria-label={labels.projects}>
+    {projects.map((item) => (
+      <a
+        data-grow
+        href={withBase(projectPath(lang, item.slug))}
+        aria-current={item.slug === project.slug ? "page" : undefined}
+      >
+        <span>{item.order}</span>
+        <span>{item.name}</span>
+      </a>
+    ))}
+  </nav>
   {project.reconstruction ? <p class="reconstruction">{labels.reconstruction}</p> : null}
   <p class="lead">{copy.summary}</p>
 
@@ -80,21 +86,9 @@ const videoId = `${project.slug}-demo`;
     <ol class="steps">
       {copy.steps.map((step) => <li>{step}</li>)}
     </ol>
-    <div class="shots">
-      {copy.imageAlt.map((alt, shot) => (
-        <figure class="shot panel">
-          <MediaFrame slug={project.slug} shot={shot === 0 ? "one" : "two"} alt={alt} />
-          <figcaption>{alt}</figcaption>
-        </figure>
-      ))}
-    </div>
     {project.sourceUrl ? <p class="actions"><a href={project.sourceUrl} rel="noreferrer">{labels.source}</a></p> : null}
   </section>
 
-  <nav class="pager" aria-label={lang === "it" ? "Progetti vicini" : "Nearby projects"}>
-    {previous ? <a href={withBase(projectPath(lang, previous.slug))}>{labels.previous}: {previous.name}</a> : <span></span>}
-    {next ? <a href={withBase(projectPath(lang, next.slug))}>{labels.next}: {next.name}</a> : null}
-  </nav>
 </article>
 
 <script>

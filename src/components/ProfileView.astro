@@ -6,8 +6,8 @@ import { withBase } from "../lib/paths";
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const ui = {
-  it: { title: "Profilo", certs: "Certificazioni" },
-  en: { title: "Profile", certs: "Certifications" },
+  it: { title: "Profilo", story: "La mia storia", certs: "Certificazioni", copied: "Email copiata" },
+  en: { title: "Profile", story: "My story", certs: "Certifications", copied: "Email copied" },
 }[lang];
 ---
 
@@ -19,8 +19,17 @@ const ui = {
     <p class="lead">{profile.bio[lang]}</p>
   </div>
   <div class="actions">
-    <a href={`mailto:${profile.email}`}>{profile.email}</a>
+    <button type="button" class="copy-mail" data-copy-email={profile.email} aria-live="polite">
+      <span class="pill-label">
+        <span>{profile.email}</span>
+        <span class="copied">{ui.copied}</span>
+      </span>
+    </button>
     <a class="secondary" href={profile.linkedin} rel="noreferrer">LinkedIn</a>
+  </div>
+  <h2>{ui.story}</h2>
+  <div class="narrative">
+    {profile.story[lang].map((paragraph) => <p>{paragraph}</p>)}
   </div>
   <h2>{ui.certs}</h2>
   <div class="certs">

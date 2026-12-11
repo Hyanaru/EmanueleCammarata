@@ -46,5 +46,51 @@ const enUrl = absoluteUrl(alternateEn, Astro.site);
   <body>
     <a class="skip" href="#contenuto">{lang === "it" ? "Vai al contenuto" : "Skip to content"}</a>
     <slot />
+    <script>
+      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+      if (document.documentElement.dataset.copyMail !== "1") {
+        document.documentElement.dataset.copyMail = "1";
+        document.addEventListener("click", async (event) => {
+          const button = (event.target as Element).closest<HTMLButtonElement>("[data-copy-email]");
+          if (!button) return;
+          const email = button.dataset.copyEmail || "";
+          try {
+            await navigator.clipboard.writeText(email);
+          } catch {
+            const field = document.createElement("textarea");
+            field.value = email;
+            field.setAttribute("readonly", "");
+            field.style.position = "fixed";
+            field.style.left = "-999px";
+            document.body.append(field);
+            field.select();
+            document.execCommand("copy");
+            field.remove();
+          }
+          button.classList.add("is-copied");
+          window.clearTimeout(Number(button.dataset.copyTimer || 0));
+          button.dataset.copyTimer = String(window.setTimeout(() => button.classList.remove("is-copied"), 1600));
+        });
+      }
+      if (document.documentElement.dataset.grow !== "1") {
+        document.documentElement.dataset.grow = "1";
+        document.addEventListener("click", (event) => {
+          const link = (event.target as Element).closest("a[data-grow]");
+          if (!link) return;
+          if (link.getAttribute("aria-current") === "page") {
+            event.preventDefault();
+            return;
+          }
+          if (link.dataset.follow === "1" || reduced.matches) return;
+          event.preventDefault();
+          link.classList.add("is-growing");
+          window.setTimeout(() => {
+            link.dataset.follow = "1";
+            link.click();
+            link.dataset.follow = "";
+          }, 280);
+        });
+      }
+    </script>
   </body>
 </html>

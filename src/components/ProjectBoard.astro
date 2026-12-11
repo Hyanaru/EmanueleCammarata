@@ -14,6 +14,7 @@ const ui = {
     chip1: "Software engineer",
     chip2: "Cloud architect",
     email: "Scrivimi",
+    copied: "Email copiata",
     explore: "Esplora i 5 progetti",
     profile: "Profilo e certificazioni",
     reconstruction: "Ricostruzione dimostrativa",
@@ -26,6 +27,7 @@ const ui = {
     chip1: "Software engineer",
     chip2: "Cloud architect",
     email: "Email me",
+    copied: "Email copied",
     explore: "Explore the 5 projects",
     profile: "Profile and certifications",
     reconstruction: "Demonstration reconstruction",
@@ -47,11 +49,14 @@ const ui = {
       <span class="chip chip-soft">{ui.chip2}</span>
     </p>
     <div id="contatti" class="pills">
-      <a class="pill" href={`mailto:${profile.email}`}>
+      <button type="button" class="pill" data-copy-email={profile.email} aria-live="polite">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5h15A1.5 1.5 0 0 1 21 6.5v11a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5v-11Zm1.8.8 7.2 5.1 7.2-5.1" /></svg>
-        {ui.email}
-      </a>
-      <a class="pill" href={profile.linkedin} rel="noreferrer">
+        <span class="pill-label">
+          <span>{ui.email}</span>
+          <span class="copied">{ui.copied}</span>
+        </span>
+      </button>
+      <a class="pill" data-linkedin href={profile.linkedin} target="_blank" rel="noreferrer">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" /></svg>
         LinkedIn
       </a>
@@ -65,7 +70,7 @@ const ui = {
         <ol>
           {projects.map((project) => (
             <li>
-              <a href={`#${project.slug}`}>
+              <a data-grow href={withBase(projectPath(lang, project.slug))}>
                 <span>{project.order}</span>
                 <span>{project.name}</span>
               </a>
@@ -76,7 +81,7 @@ const ui = {
     </div>
 
     {projects.map((project) => (
-      <a class="work" id={project.slug} href={withBase(projectPath(lang, project.slug))}>
+      <a class="work" data-grow id={project.slug} href={withBase(projectPath(lang, project.slug))}>
         <div class="work-media" transition:name={project.slug}>
           <MediaFrame slug={project.slug} shot="one" alt={project.copy[lang].imageAlt[0]} eager={project.order === 1} sizes="(min-width: 900px) 80rem, 100vw" />
           <span class="badge">0{project.order}</span>
@@ -114,4 +119,27 @@ const ui = {
   };
   bindKeys();
   document.addEventListener("astro:page-load", bindKeys);
+
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const bindPills = () => {
+    document.querySelectorAll<HTMLAnchorElement>("[data-linkedin]").forEach((link) => {
+      if (link.dataset.bound === "1") return;
+      link.dataset.bound = "1";
+      link.addEventListener("click", (event) => {
+        if (reducedMotion.matches || link.dataset.opening === "1") return;
+        event.preventDefault();
+        link.classList.remove("is-buzz");
+        void link.offsetWidth;
+        link.classList.add("is-buzz");
+        window.setTimeout(() => {
+          link.dataset.opening = "1";
+          window.open(link.href, "_blank", "noopener,noreferrer");
+          link.dataset.opening = "";
+          link.classList.remove("is-buzz");
+        }, 620);
+      });
+    });
+  };
+  bindPills();
+  document.addEventListener("astro:page-load", bindPills);
 </script>
