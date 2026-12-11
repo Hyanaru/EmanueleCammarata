@@ -15,6 +15,10 @@ test("mostra i cinque progetti e non sfora in orizzontale", async ({ page }) => 
     await expect(page.locator("#indice").getByRole("link", { name })).toBeVisible();
   }
   await expect(page.locator("#contatti")).toBeVisible();
+  const image = page.locator("#alexandra img");
+  const source = await image.getAttribute("src");
+  expect(source?.endsWith("/")).toBe(false);
+  expect((await page.request.get(source || "")).ok()).toBeTruthy();
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
   expect(overflow).toBeLessThanOrEqual(1);
 });

@@ -1,15 +1,19 @@
-export function withBase(path: string): string {
+function joinBase(path: string, trailingSlashForPages: boolean): string {
   const base = (import.meta.env.BASE_URL || "/").replace(/\/$/, "");
   const clean = path.startsWith("/") ? path : `/${path}`;
   if (clean === "/") return `${base}/`;
+  const isFile = /\.[a-z0-9]+$/i.test(clean);
+  if (isFile) return `${base}${clean}`;
+  if (!trailingSlashForPages) return `${base}${clean}`;
   return `${base}${clean.endsWith("/") ? clean : `${clean}/`}`;
 }
 
+export function withBase(path: string): string {
+  return joinBase(path, true);
+}
+
 export function absoluteUrl(path: string, site: URL | undefined): string {
-  const base = (import.meta.env.BASE_URL || "/").replace(/\/$/, "");
-  const clean = path === "/" ? "/" : path.startsWith("/") ? path : `/${path}`;
-  const joined = clean === "/" ? `${base}/` : `${base}${clean.endsWith("/") ? clean : `${clean}/`}`;
-  return new URL(joined, site ?? "https://hyanaru.github.io").toString();
+  return new URL(joinBase(path, true), site ?? "https://hyanaru.github.io").toString();
 }
 
 export function projectPath(lang: "it" | "en", slug: string): string {
